@@ -128,7 +128,7 @@ export async function streamGeminiResponse(
         }
     });
 
-    return await chat.sendMessageStream({ parts: currentParts });
+    return await chat.sendMessageStream({ message: currentParts });
 }
 
 export async function getChatResponseStream(
@@ -162,7 +162,7 @@ export async function getChatResponseStreamWithContext(
         history: historyContent
     });
 
-    return await chat.sendMessageStream({ parts: [{ text: message }] });
+    return await chat.sendMessageStream({ message: [{ text: message }] });
 }
 
 export async function getChatResponseStreamForImage(
@@ -198,7 +198,7 @@ export async function getChatResponseStreamForImage(
         history: historyContent
     });
 
-    return await chat.sendMessageStream({ parts });
+    return await chat.sendMessageStream({ message: parts });
 }
 
 export async function getSmartSuggestions(history: ChatMessage[]): Promise<string[]> {

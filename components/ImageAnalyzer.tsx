@@ -71,7 +71,7 @@ const ImageAnalyzer: React.FC<ImageAnalyzerProps> = ({ session, profile, onSendM
         onUpdateMessage(session.id, 'model', currentResponse);
       }
 
-      const finalHistory = [...fullHistory, { role: 'model', content: currentResponse }];
+      const finalHistory = [...fullHistory, { role: 'model' as const, content: currentResponse }];
       const suggestions = await getSmartSuggestions(finalHistory);
       if (suggestions.length > 0) {
         onAddSuggestions(session.id, suggestions);
