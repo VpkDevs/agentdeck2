@@ -117,7 +117,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ session, prompt, profile, onUpdat
             }
             
             // Post-generation suggestions
-            const historyForSuggestions = [...updatedMessages, { role: 'model', content: fullText }];
+            const historyForSuggestions = [...updatedMessages, { role: 'model' as const, content: fullText }];
             const suggestions = await getSmartSuggestions(historyForSuggestions);
             
             onUpdateSession({
